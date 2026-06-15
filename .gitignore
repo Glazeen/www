@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 *.prototype.html
+
+.agents/
+
+.impeccable/

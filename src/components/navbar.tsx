@@ -1,8 +1,35 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router";
 import { NAV_LINKS } from "../constants/navigation";
 import { Button } from "./ui/button";
+
+function NavLink({
+	href,
+	className,
+	onClick,
+	children,
+}: {
+	href: string;
+	className?: string;
+	onClick?: () => void;
+	children: React.ReactNode;
+}) {
+	// Use React Router Link for internal paths (not hash links)
+	if (href.startsWith("/")) {
+		return (
+			<Link to={href} className={className} onClick={onClick}>
+				{children}
+			</Link>
+		);
+	}
+	return (
+		<a href={href} className={className} onClick={onClick}>
+			{children}
+		</a>
+	);
+}
 
 export default function Navbar({ onContact }: { onContact?: () => void }) {
 	const [isOpen, setIsOpen] = useState(false);
@@ -10,13 +37,13 @@ export default function Navbar({ onContact }: { onContact?: () => void }) {
 	return (
 		<header className="border-b-4 border-black dark:border-white sticky top-0 z-100 bg-background-light dark:bg-background-dark">
 			<div className="container mx-auto flex h-20 items-center justify-between px-6">
-				<a href="/" aria-label="Glazeen - Torna alla homepage">
+				<Link to="/" aria-label="Glazeen - Torna alla homepage">
 					<img
 						src="/glazeen-logo.svg"
 						alt="Glazeen Logo"
 						className="h-52 w-52"
 					/>
-				</a>
+				</Link>
 
 				{/* Desktop Navigation */}
 				<nav
@@ -24,13 +51,13 @@ export default function Navbar({ onContact }: { onContact?: () => void }) {
 					className="hidden lg:flex items-center gap-10"
 				>
 					{NAV_LINKS.map((link) => (
-						<a
+						<NavLink
 							key={link.href}
 							className="text-sm font-black hover:underline decoration-4 underline-offset-4"
 							href={link.href}
 						>
 							{link.label}
-						</a>
+						</NavLink>
 					))}
 					<Button onClick={onContact}>INIZIA ORA</Button>
 				</nav>
@@ -64,14 +91,14 @@ export default function Navbar({ onContact }: { onContact?: () => void }) {
 							className="flex flex-col p-6 gap-6"
 						>
 							{NAV_LINKS.map((link) => (
-								<a
+								<NavLink
 									key={link.href}
 									className="text-2xl font-black hover:text-primary transition-colors"
 									href={link.href}
 									onClick={() => setIsOpen(false)}
 								>
 									{link.label}
-								</a>
+								</NavLink>
 							))}
 							<Button size="lg" className="w-full mt-4" onClick={onContact}>
 								INIZIA ORA

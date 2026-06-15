@@ -18,7 +18,7 @@ export default function FeatureCard({
 	return (
 		<div
 			className={cn(
-				"p-8 md:p-12 border-b-4 md:border-b-0 md:border-r-4 border-black dark:border-white hover:bg-primary group transition-colors",
+				"p-8 md:p-12 border-b-4 lg:border-b-0 lg:border-r-4 border-black dark:border-white hover:bg-primary group transition-colors",
 				className,
 			)}
 		>
@@ -27,7 +27,7 @@ export default function FeatureCard({
 					{icon}
 				</span>
 			</div>
-			<h3 className="text-2xl md:text-4xl mb-4 md:mb-6 group-hover:text-white font-display uppercase">
+			<h3 className="text-xl sm:text-2xl md:text-4xl mb-4 md:mb-6 group-hover:text-white font-display uppercase">
 				{title}
 			</h3>
 			<p className="text-base md:text-lg font-bold group-hover:text-white/90">

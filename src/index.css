@@ -39,4 +39,39 @@
 			box-shadow: 12px 12px 0px 0px rgba(255, 255, 255, 0.2);
 		}
 	}
+
+	@keyframes type-indicator {
+		0%, 100% { opacity: 0.3; }
+		50% { opacity: 1; }
+	}
+
+	.typing-dot {
+		animation: type-indicator 1.25s infinite ease-in-out;
+	}
+
+	.typing-dot:nth-child(2) {
+		animation-delay: 0.15s;
+	}
+
+	.typing-dot:nth-child(3) {
+		animation-delay: 0.3s;
+	}
+
+	.v2-card {
+		transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+	}
+
+	.v2-card-1 {
+		transform: rotate(-1.5deg);
+	}
+
+	.v2-card-2 {
+		transform: rotate(1.5deg);
+	}
+
+	.v2-card:hover {
+		transform: rotate(0deg) scale(1.03) !important;
+		box-shadow: 16px 16px 0px 0px rgba(0, 104, 250, 1) !important;
+		z-index: 10;
+	}
 }
