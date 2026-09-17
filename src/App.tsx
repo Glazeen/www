@@ -4,6 +4,7 @@ import { ContactModal } from "./components/contact-modal";
 import Footer from "./components/footer";
 import Navbar from "./components/navbar";
 import ChiSiamoPage from "./pages/ChiSiamoPage";
+import HdaiPage from "./pages/HdaiPage";
 import HomePage from "./pages/HomePage";
 
 export default function App() {
@@ -29,6 +30,10 @@ export default function App() {
 								<ChiSiamoPage onContact={() => setIsContactOpen(true)} />
 							}
 						/>
+						{/* Destinazione del QR code sul volume degli atti HDAI.
+						    Il matching di react-router ignora già maiuscole e slash
+						    finale, quindi /HDAI e /hdai/ arrivano qui. */}
+						<Route path="/hdai" element={<HdaiPage />} />
 					</Routes>
 				</main>
 				<Footer />

@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { NAV_LINKS } from "../constants/navigation";
 import { Button } from "./ui/button";
 
@@ -33,6 +33,12 @@ function NavLink({
 
 export default function Navbar({ onContact }: { onContact?: () => void }) {
 	const [isOpen, setIsOpen] = useState(false);
+	const { pathname } = useLocation();
+
+	// Su /hdai la pagina ha un unico obiettivo: il form in fondo. Il CTA della
+	// navbar aprirebbe un secondo canale di contatto in concorrenza con quello,
+	// quindi lì viene soppresso.
+	const showContactCta = !/^\/hdai\/?$/i.test(pathname);
 
 	return (
 		<header className="border-b-4 border-black dark:border-white sticky top-0 z-100 bg-background-light dark:bg-background-dark">
@@ -59,7 +65,7 @@ export default function Navbar({ onContact }: { onContact?: () => void }) {
 							{link.label}
 						</NavLink>
 					))}
-					<Button onClick={onContact}>INIZIA ORA</Button>
+					{showContactCta && <Button onClick={onContact}>INIZIA ORA</Button>}
 				</nav>
 
 				{/* Mobile Menu Toggle */}
@@ -100,9 +106,11 @@ export default function Navbar({ onContact }: { onContact?: () => void }) {
 									{link.label}
 								</NavLink>
 							))}
-							<Button size="lg" className="w-full mt-4" onClick={onContact}>
-								INIZIA ORA
-							</Button>
+							{showContactCta && (
+								<Button size="lg" className="w-full mt-4" onClick={onContact}>
+									INIZIA ORA
+								</Button>
+							)}
 						</nav>
 					</motion.div>
 				)}

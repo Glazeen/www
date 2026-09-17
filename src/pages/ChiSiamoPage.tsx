@@ -150,6 +150,7 @@ export default function ChiSiamoPage({ onContact }: { onContact: () => void }) {
 				className="py-12 md:py-24 bg-white dark:bg-black border-b-4 border-black dark:border-white"
 				aria-label="Il team"
 			>
+
 				<div className="container mx-auto px-6">
 					<h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl tracking-tighter font-display uppercase leading-[0.9] mb-12 lg:mb-20">
 						IL TEAM
@@ -205,6 +206,7 @@ export default function ChiSiamoPage({ onContact }: { onContact: () => void }) {
 						})}
 					</div>
 				</div>
+
 			</section>
 
 			{/* Values / DNA */}
